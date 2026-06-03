@@ -4,15 +4,14 @@ A complete PHP Blog Management System with Create, Read, Update, and Delete func
 
 ## Features
 
-- Add new blog posts with title, content, and author
-- Display all posts in a responsive Bootstrap table
-- Edit existing posts with pre-filled form fields
-- Delete posts with confirmation
-- Prepared statements using MySQLi for SQL injection protection
+- Search blog posts by title, content, or author
+- Paginated post listing with page navigation
+- Dashboard analytics for total posts, authors, latest post date, and today's posts
+- Responsive Bootstrap 5 UI with modern cards and mobile layout
+- Delete confirmation modal with tooltips and loading animation
+- Session-based authentication and prepared statements for security
+- Improved empty state feedback and dismissible alerts
 - Reusable header and footer components
-- Responsive layout for desktop and mobile
-- User registration and login with password hashing
-- Session-based access control for dashboard pages
 
 ## Folder Structure
 
@@ -44,11 +43,37 @@ php-crud-blog/
 1. Copy the `php-crud-blog` folder into your XAMPP `htdocs` directory.
 2. Start Apache and MySQL using the XAMPP control panel.
 3. Ensure your MySQL database and the `posts` and `users` tables are already created in phpMyAdmin.
-4. If needed, import `schema.sql` to create the required tables.
-5. Update `config/database.php` if your database name is different.
-6. Open the project in your browser:
+4. Update `config/database.php` if your database name is different.
+5. Open the project in your browser:
 
    http://localhost/php-crud-blog
+
+## Search
+
+- Use the search bar on the dashboard to find posts by title, content, or author.
+- Search supports partial matches and is case-insensitive.
+- Matching posts display dynamically, and if no results are found, a Bootstrap warning alert is shown.
+- The clear button resets the search and loads all posts again.
+
+## Pagination
+
+- The posts table displays 5 posts per page.
+- Pagination links include first/previous/next/last navigation.
+- Search queries persist when moving between pages.
+- Invalid page numbers are handled by redirecting the display to the nearest valid page.
+
+## Dashboard Overview
+
+The dashboard includes:
+
+- **Total Posts**: Total number of posts in the blog.
+- **Total Authors**: Unique author count.
+- **Latest Post Date**: Date of the most recent post.
+- **Posts Added Today**: Count of posts created today.
+
+## Screenshots
+
+Add your project screenshots here after running the application.
 
 ## Database Configuration
 
@@ -64,17 +89,16 @@ $database = "blog"; // Change to your existing database name
 ## How to Run
 
 - Visit `http://localhost/php-crud-blog` in your browser.
-- Use the **Add New Post** button to create a post.
-- Use the **Edit** button to update a post.
-- Use the **Delete** button to remove a post.
+- Log in using your existing user account.
+- Use the dashboard search field to filter posts.
+- Navigate pages using the pagination controls at the bottom of the listing.
+- Click **Add New Post** to create content.
+- Use the edit and delete actions to manage posts.
 
-## Screenshots
+## Verification
 
-Add your project screenshots here after running the application.
-
-## Notes
-
-- This project uses Core PHP without a framework.
-- All database interactions use prepared statements for security.
-- The `created_at` timestamp is automatically handled by MySQL at insert time.
-- User passwords are securely stored using `password_hash()`.
+- Confirm search works by entering a partial title, author, or content keyword.
+- Verify pagination displays only 5 posts per page and that page links update the result set.
+- Test that search terms remain when clicking pagination controls.
+- Ensure the delete confirmation modal appears before removal.
+- Confirm alerts auto-hide after a few seconds.

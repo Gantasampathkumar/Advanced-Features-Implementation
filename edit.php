@@ -52,13 +52,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <?php include __DIR__ . '/includes/header.php'; ?>
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+<main class="container mt-4">
+    <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
         <div>
-            <h1 class="mb-0">Edit Post</h1>
-            <p class="text-muted">Update the blog post details below.</p>
+            <h1 class="display-6 mb-2">Edit Post</h1>
+            <p class="text-muted mb-0">Update the blog post details below with a fresh title, author, or content update.</p>
         </div>
-        <a href="index.php" class="btn btn-outline-secondary">Back to Dashboard</a>
+        <a href="index.php" class="btn btn-outline-secondary needs-loading">Back to Dashboard</a>
     </div>
 
     <?php if ($errorMessage): ?>
@@ -83,11 +83,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label for="author" class="form-label">Author</label>
                     <input type="text" name="author" id="author" class="form-control" value="<?php echo htmlspecialchars($author); ?>" required>
                 </div>
-                <button type="submit" class="btn btn-primary">Update Post</button>
-                <a href="index.php" class="btn btn-secondary ms-2">Cancel</a>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-primary">Update Post</button>
+                    <a href="index.php" class="btn btn-secondary needs-loading">Cancel</a>
+                </div>
             </form>
         </div>
     </div>
-</div>
+</main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
